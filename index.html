@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+    
+        .fargeDiv {
+            width: 50px;
+            height: 50px;
+            border: solid black 1px;
+            border-radius: 50%;
+        }
+
+        .fargeDiv2 {
+            width: 50px;
+            height: 50px;
+            border: solid black 1px;
+            border-radius: 50%;
+        }
+
+        .green {
+            border: solid black 5px;
+            background-color: green;
+            height: 50px;
+            width: 200px;
+        }
+
+        .pink {
+            display: flex;
+            border: solid black 5px;
+            background-color: hotpink;
+            height: 50px;
+            width: 200px;
+        }
+
+        .orange {
+            border: solid black 5px;
+            background-color: orangered;
+            height: 50px;
+            width: 200px;
+        }
+
+        .green:hover, .pink:hover,.orange:hover{
+            border: solid blue 5px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Oppgave - mer om variabler
+Bytting av bakgrunnsfarge på nettleser eller valgt div v/klikk.
+
+- Lag 3 eller flere div'er som representerer hver sin farge.
+Disse skal brukes til å velge hvilken farge man setter på nettleserbakgrunenn eller div'en man velger.
+
+- Lag en knapp som endrer hele bakgrunnsfargen i nettleseren til den fargen du har valgt.
+
+- Lag deretter 2 eller flere tomme (men synlige) div'er.
+Disse er de som skal klikkes på for å velges og da få den bakgrunnsfargen man har valgt fra fargedivene.
+
+- Gjør det også synlig hvilken av disse div'ene som er valgt - ved f.eks å sette på en ramme.
+
+Dette er en oppgave hvor du trenger å bruke variabler til å spare på valgene du har tatt, og koble disse sammen.
+
+Ting som kan være lurt å sjekke ut:
+
+.classList.remove()
+.classList.toggle()
+.classList.add()
+Man kan skrive: ' divVariabel.style.detManVilStyle = "ny propertyverdi man vil ha" ' for å endre CSS i JavaScript. -->
+
+<!-- 3 diver representerer hver sin farge -->
+<div id="GreenDiv" class="green" onclick="changeBGandSave('green')"></div><br>
+<div id="PinkDiv" class="pink" onclick="changeBGandSave('hotpink')"></div><br>
+<div id="OrangeDiv" class="orange" onclick="changeBGandSave('orange')"></div><br>
+
+
+<!-- klikke div'er -->
+<div id="funny1" class="fargeDiv" onclick="ChangeBGdiv1()"></div>
+<div id="funny2" class="fargeDiv2"onclick="ChangeBGdiv2()"></div><br>
+
+
+<!-- knapp til å endre bakgrunn -->
+<button onclick="ChangeBGcolorButton()">Change backgroundColor</button>
+
+<script>
+
+let chooseColor = '';
+
+function changeBGandSave(BgColorChange) {
+    
+    chooseColor = BgColorChange;
+
+}
+
+function ChangeBGcolorButton() {
+    document.body.style.backgroundColor = chooseColor;
+}
+
+function ChangeBGdiv1() {
+    document.getElementById('funny1').style.background = chooseColor;
+}
+
+function ChangeBGdiv2() {
+    document.getElementById('funny2').style.background = chooseColor;
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+</html>
